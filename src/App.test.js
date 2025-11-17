@@ -1,8 +1,9 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen, fireEvent } from "@testing-library/react";
+import BookingForm from "../components/BookingForm";
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+test("renders booking form fields", () => {
+  render(<BookingForm onConfirm={() => {}} />);
+  expect(screen.getByLabelText(/Choose date/i)).toBeInTheDocument();
+  expect(screen.getByLabelText(/Choose time/i)).toBeInTheDocument();
+  expect(screen.getByLabelText(/Number of guests/i)).toBeInTheDocument();
 });
